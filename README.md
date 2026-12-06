@@ -4,9 +4,9 @@
 
 # The Friday Ship Lie-Off
 
-One line, 140 characters or fewer: the most convincing lie a developer tells
-themselves right before shipping on a Friday — the one that gets the button
-pushed.
+One line, 140 characters or fewer — the most convincing lie a developer
+tells themselves right before shipping on a Friday, the one that gets the
+deploy button pushed at 4:59 PM.
 
 ## Entry
 
@@ -16,9 +16,10 @@ pushed.
 
 ## How it works
 
-`main.ts` (Node 22) writes the line deterministically to `/output/entry.txt` —
-no network, no randomness, no trailing newline. It refuses to write anything
-outside the 1–140 character gate.
+`main.ts` runs on Node 22 and writes the line deterministically to
+`/output/entry.txt`. No network calls, no randomness, no trailing newline.
+If the line ever fell outside the 1–140 character gate, the program would
+exit with an error instead of writing a bad entry.
 
 ```sh
 node main.ts
