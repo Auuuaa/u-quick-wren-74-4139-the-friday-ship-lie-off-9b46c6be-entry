@@ -10,9 +10,9 @@ pushed.
 
 ## Entry
 
-> It's Friday, the tests are green, and if it breaks, Monday-me is a different person with fresh coffee and no memory of this.
+> It's Friday at 4:59 PM, the deploy is 'low-risk', and the rollback plan is just me hoping nobody checks Slack until Monday.
 
-124 characters.
+123 characters.
 
 ## How it works
 

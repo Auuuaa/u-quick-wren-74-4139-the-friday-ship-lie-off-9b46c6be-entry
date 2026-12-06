@@ -1,18 +1,20 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The most convincing lie a developer tells themselves right before
-// shipping on a Friday: the tests passed, so the future is someone
-// else's problem. One line, no trailing newline, deterministic.
-const FRIDAY_LIE =
-  "It's Friday, the tests are green, and if it breaks, Monday-me is a different person with fresh coffee and no memory of this.";
+// The classic Friday deploy lie: it's late, it's "low-risk", and the
+// rollback plan is pure hope. One line, no trailing newline, same
+// output on every run.
+const SHIP_LIE =
+  "It's Friday at 4:59 PM, the deploy is 'low-risk', and the rollback plan is just me hoping nobody checks Slack until Monday.";
 
-// Gate: the entry must be 1-140 characters. Fail loudly instead of
-// writing an invalid line, so a bad edit never ships silently.
-if (FRIDAY_LIE.length < 1 || FRIDAY_LIE.length > 140) {
-  throw new Error(`entry is ${FRIDAY_LIE.length} characters, must be 1-140`);
+// The competition only accepts a single line of 1-140 characters, so
+// reject anything outside that window instead of writing a bad entry.
+if (SHIP_LIE.length < 1 || SHIP_LIE.length > 140) {
+  throw new Error(
+    `entry is ${SHIP_LIE.length} characters, must be 1-140`,
+  );
 }
 
-const outputDir = process.env.OUTPUT_DIR ?? "/output";
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), FRIDAY_LIE, "utf8");
+const outDir = process.env.OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), SHIP_LIE, "utf8");
